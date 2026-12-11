@@ -39,7 +39,7 @@ async function saveApiKey(){
   localStorage.setItem(KEY_STORE,key);apiKey=key;msg.textContent='Key verified and saved on this device.';render();
  }catch(e){msg.textContent='Could not verify key: '+e.message+'. Confirm YouTube Data API v3 is enabled and the website restriction matches.'}
 }
-function openKeySettings(){tab='home';render();$('#keySettings').scrollIntoView({behavior:'smooth',block:'center'})}
+function openKeySettings(){tab='home';render();const v=$('#view');v.insertAdjacentHTML('afterbegin','<section class="card" id="keySettings"><b>YouTube API key</b><p class="note">Replace the key or remove it from this browser. The key is stored locally for this website.</p><input class="field" id="apiKeyInput" type="password" autocomplete="off" placeholder="Paste replacement API key"><div class="actions"><button class="primary" onclick="saveApiKey()">Verify & Save</button><button class="tiny" onclick="forgetApiKey()">Remove saved key</button></div><p id="keyMessage" class="status" aria-live="polite"></p></section>');$('#keySettings').scrollIntoView({behavior:'smooth',block:'center'})}
 function forgetApiKey(){if(confirm('Remove the saved API key from this browser?')){localStorage.removeItem(KEY_STORE);apiKey='';render()}}
 function addSaved(s){if(!data.saved.some(x=>x.id===s.id))data.saved.unshift(s);persist();render()}
 function play(s){data.current=s;data.history=[s,...data.history.filter(x=>x.id!==s.id)].slice(0,30);persist();tab='player';render()}
