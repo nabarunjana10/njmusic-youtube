@@ -57,7 +57,7 @@ if(tab==='player'){let s=data.current;v.innerHTML='<h2>Now playing</h2><p class=
 }
 document.addEventListener('click',e=>{let b=e.target.closest('[data-tab]');if(b){tab=b.dataset.tab;render()}});
 function addFromPaste(){let s=songFrom($('#videoUrl').value,$('#videoTitle').value);if(!s){alert('Please paste a valid YouTube video link or video ID.');return}addSaved(s);play(s)}
-$('#view').addEventListener('submit',e=>{if(e.target.id==='searchForm'){e.preventDefault();let q=$(\'#searchQ\').value.trim();if(q)ytSearch(q)}});
+$('#view').addEventListener('submit',e=>{if(e.target.id==='searchForm'){e.preventDefault();let q=$('#searchQ').value.trim();if(q)ytSearch(q)}});
 function newPlaylist(){openModal('Create playlist','Create',name=>{if(!name.trim())return;data.playlists.push({name:name.trim(),songs:[]});persist();render()})}
 function openModal(title,action,cb){$('#modalTitle').textContent=title;$('#modalSave').textContent=action;$('#modalInput').value='';pendingAction=cb;$('#modal').classList.add('show');setTimeout(()=>$('#modalInput').focus(),100)}
 function closeModal(){$('#modal').classList.remove('show');pendingAction=null}
